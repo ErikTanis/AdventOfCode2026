@@ -4,7 +4,18 @@ class Program
 {
     static void Main(string[] args)
     {
-        day1.Solve();
+        string dayNum = DateTime.Now.Day.ToString();
+        if(args.Length > 0) dayNum = args[0];
+        
+        switch(dayNum)
+        {
+            case "1":
+                day1.Solve();
+                break;
+            default:
+                Console.WriteLine("Solution not implemented yet.");
+                break;
+        }
     }
     
 }
