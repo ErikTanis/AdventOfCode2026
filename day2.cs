@@ -24,7 +24,20 @@ public class day2
 
     private static void Solve2()
     {
-        
+        List<char> instructions = [..File.ReadAllText("input/input_day2.txt").ToCharArray()];
+        List<char> newInstructions = ['r'];
+        int count = 0;
+
+        while(instructions.Count > 0)
+        {
+            char last = newInstructions.Last();
+            char next = instructions.MaxBy(x => getDistance(last, x));
+            instructions.Remove(next);
+            newInstructions.Add(next);
+            count += getDistance(last, next);
+        }        
+
+        Console.WriteLine(count);
     }
 
     public static void Solve()
