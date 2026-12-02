@@ -7,9 +7,9 @@ public class day2
     
     private static int getDistance(char a, char b)
     {
-        if(a == b) return 6;
         string pattern = "roygbv";
-        int distance = (6 - (pattern.IndexOf(a) - pattern.IndexOf(b))) % 6;
+        if(a == b) return pattern.Length;
+        int distance = (pattern.Length - (pattern.IndexOf(a) - pattern.IndexOf(b))) % pattern.Length;
         return distance;
     }
 
