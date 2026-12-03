@@ -15,6 +15,9 @@ class Program
             case "2":
                 day2.Solve();
                 break;
+            case "3":
+                day3.Solve();
+                break;
             default:
                 Console.WriteLine("Solution not implemented yet.");
                 break;
