@@ -64,12 +64,24 @@ public class day4
 
     private static void Solve2()
     {
-        
+        string barcode = File.ReadAllText("input/input_day4.txt").Replace("\n", "");
+        string reversedCode = new string([..barcode.Reverse().ToArray()]);
+
+        for(int i = 1; i <= reversedCode.Length; i++)
+        {
+            var proposedPattern = new string([..reversedCode.ToCharArray().Take(i)]);
+            if(patternFits(proposedPattern, reversedCode))
+            {
+                Console.WriteLine(proposedPattern.Length);
+                break;
+            }
+        }
     }
 
     public static void Solve()
     {
         Solve1();
+        Solve2();
     }
 
 }
