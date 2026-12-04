@@ -2,13 +2,6 @@ namespace AdventOfCode2026;
 
 public class day4
 {
-    
-    private static string stripQ(string text)
-    {
-        if(text.Length < 1) return text;
-        if(text[0] == '?') return stripQ(text[1..]);
-        return text;
-    }
 
     private static bool patternFits(string pattern, string instructions)
     {
@@ -21,15 +14,15 @@ public class day4
             char instruction = instructions[y];
             if(instruction == '?') continue;
 
-            int slot = y % length;
+            int patternSlot = y % length;
 
             // If ? in pattern: take over letter from instruction
-            if(letters[slot] == '?')
+            if(letters[patternSlot] == '?')
             {
-                letters[slot] = instruction;
+                letters[patternSlot] = instruction;
                 continue;
             }
-            if(letters[slot] != instruction) return false;
+            if(letters[patternSlot] != instruction) return false;
         }
 
         return true;
@@ -38,11 +31,10 @@ public class day4
     private static void Solve1()
     {
         string[] lines = File.ReadAllLines("input/input_day4.txt");
-        var reversedLines = lines.Select(x => stripQ(new string(x.Reverse().ToArray())));
 
         int count = 0;
 
-        foreach(var line in reversedLines)
+        foreach(var line in lines)
         {
             if(line.Replace("?", "").Length == 0)
             {
@@ -65,12 +57,11 @@ public class day4
     private static void Solve2()
     {
         string barcode = File.ReadAllText("input/input_day4.txt").Replace("\n", "");
-        string reversedCode = new string([..barcode.Reverse().ToArray()]);
 
-        for(int i = 1; i <= reversedCode.Length; i++)
+        for(int i = 1; i <= barcode.Length; i++)
         {
-            var proposedPattern = new string([..reversedCode.ToCharArray().Take(i)]);
-            if(patternFits(proposedPattern, reversedCode))
+            var proposedPattern = new string([..barcode.ToCharArray().Take(i)]);
+            if(patternFits(proposedPattern, barcode))
             {
                 Console.WriteLine(proposedPattern.Length);
                 break;
