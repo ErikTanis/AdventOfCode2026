@@ -10,56 +10,29 @@ public class day4
         return text;
     }
 
-    private static string replaceQ(string pattern, int patternPos, char replacement)
-    {
-        int index = patternPos % pattern.Length;
-        char[] letters = pattern.ToCharArray();
-        letters[index] = replacement;
-        string result = new string(letters);
-        return result;
-    }
-
-    private static Dictionary<int, char> patternToDict(string pattern, int repeats)
-    {
-        return Enumerable.Repeat(pattern, repeats)
-                .SelectMany(x => x)
-                .Select((value, index) => new { index, value })
-                .ToDictionary(x => x.index, x => x.value);
-    }
-
     private static bool patternFits(string pattern, string instructions)
     {
-        int maxRepeats = (instructions.Length + pattern.Length - 1) / pattern.Length;
-        
-        // Check for each shift of pattern
-        for(int i = 0; i < pattern.Length; i++)
-        {
-            var shiftedPattern = new string([.. pattern.ToCharArray().Skip(i), .. pattern.ToCharArray().Take(i)]);
-            
-            Dictionary<int, char> repeatedPattern = patternToDict(shiftedPattern, maxRepeats);
-            bool fits = true;
+        char[] letters = pattern.ToCharArray();
+        int length = letters.Length;
 
-            // Check if pattern matches
-            for(int y = 0; y < instructions.Length; y++)
+        // Check if pattern matches
+        for(int y = 0; y < instructions.Length; y++)
+        {
+            char instruction = instructions[y];
+            if(instruction == '?') continue;
+
+            int slot = y % length;
+
+            // If ? in pattern: take over letter from instruction
+            if(letters[slot] == '?')
             {
-                // If ? in pattern, take over letter from instruction
-                if(repeatedPattern[y] == '?' && instructions[y] != '?')
-                {
-                    shiftedPattern = replaceQ(shiftedPattern, y, instructions[y]);
-                    repeatedPattern = patternToDict(shiftedPattern, maxRepeats);
-                    // Recalculate this pattern
-                    y--;
-                    continue;
-                }
-                if(repeatedPattern[y] != instructions[y] && instructions[y] != '?')
-                {
-                    fits = false;
-                }
+                letters[slot] = instruction;
+                continue;
             }
-            if(fits) return true;
+            if(letters[slot] != instruction) return false;
         }
 
-        return false;
+        return true;
     }
 
     private static void Solve1()
